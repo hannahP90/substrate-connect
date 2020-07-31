@@ -3,7 +3,10 @@
   "id": "local_testnet",
   "chainType": "Local",
   "bootNodes": [
-    "/ip4/127.0.0.1/tcp/30333/p2p/12D3KooWLpD348RGvJuts73pR7gFgkLCg7bzydRBS8k6JUbySExD"
+    "/ip4/172.24.0.3/tcp/30333/p2p/12D3KooWCJC43YRmb5WJcJmskPSxbkWY4Vp6jPKdFeggnXPxgBCw",
+    "/ip4/172.24.0.2/tcp/30333/p2p/12D3KooWPqMhiTuEDz1RkzXkCLcZoaHaF2MM3BHSgK9Dkp7KFhUb",
+    "/ip4/172.24.0.4/tcp/30333/p2p/12D3KooWHgseuJJvCtL1vVRSnR9j8DyigrY5SG2PZQUimqnP3Mch"
+
   ],
   "telemetryEndpoints": null,
   "protocolId": "dot",
