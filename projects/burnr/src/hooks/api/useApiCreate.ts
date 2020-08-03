@@ -1,25 +1,31 @@
 // SPDX-License-Identifier: Apache-2
 
 import { useEffect, useState } from 'react';
-// import { ApiPromise } from '@polkadot/api';
 import { ApiPromise, WsProvider } from '@polkadot/api';
+
+import {
+  kusama,
+  LightClient,
+  polkadot,
+  WasmProvider,
+  westend,
+} from '@substrate/connect';
+
+import { endpoints } from '../../constants';
 
 import useIsMountedRef from './useIsMountedRef';
 
-const AccountData = {
-  free: 'Balance',
-  reserved: 'Balance',
-  miscFrozen: 'Balance',
-  feeFrozen: 'Balance'
-};
+export const PolkadotWASM = './assets/polkadot_cli_bg.wasm';
+const polkadotLocalWs = westend.fromUrl(PolkadotWASM);
+const wasmclient = new WasmProvider(polkadotLocalWs);
 
-const TemplateAccountData = {
-  txCount: 'u32',
-  sessionIndex: 'u32'
-};
+// const provider = new WasmProvider(polkadotLocalWs);
+// const rpc = new Rpc(provider);
 
-const kusama = 'wss://kusama-rpc.polkadot.io/';
-const polkadot = 'wss://rpc.polkadot.io';
+
+console.log('wasmclient', wasmclient)
+console.log('polkadotLocalWs', polkadotLocalWs)
+
 
 export default function useApiCreate (): ApiPromise | null {
   const [api, setApi] = useState<ApiPromise | null>(null);
@@ -28,10 +34,7 @@ export default function useApiCreate (): ApiPromise | null {
   useEffect((): void => {
     ApiPromise
       .create({
-        provider:
-          process.env.NODE_ENV === 'production'
-            ? new WsProvider(polkadot)
-            : new WsProvider(polkadot),
+        provider: new WsProvider(endpoints.westend),
         types: {}
       })
       .then((api): void => {
