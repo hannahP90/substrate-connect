@@ -1,7 +1,7 @@
 import React, { ReactNode } from 'react';
 
 import { makeStyles, Theme } from '@material-ui/core/styles';
-import { Typography, Popover, Box, ButtonBase } from '@material-ui/core';
+import { Typography, Popover } from '@material-ui/core';
 import InfoIcon from '@material-ui/icons/Info';
 
 interface Props {
