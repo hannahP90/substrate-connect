@@ -1,20 +1,25 @@
 import React, { ReactNode } from 'react';
 
 import { makeStyles, Theme } from '@material-ui/core/styles';
-import { IconButton, Typography, Popover } from '@material-ui/core';
-import InfoIcon from '@material-ui/icons/Info';
+import { Typography, Popover } from '@material-ui/core';
+import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined';
 
 interface Props {
   children: ReactNode;
 }
 
 const useStyles = makeStyles((theme: Theme) => ({
+	trigger: {
+		marginLeft: theme.spacing(0.5),
+		'& svg' : {
+			fontSize: '1em',
+		},
+	},
 	popover: {
 		pointerEvents: 'none',
 	},
 	paper: {
 		padding: theme.spacing(1),
-		marginTop: theme.spacing(-0.5),
 		backgroundColor: theme.palette.common.black,
 		color: theme.palette.common.white,
 	},
@@ -37,18 +42,18 @@ const PopoverInfo: React.FunctionComponent<Props> = ({ children }: Props) => {
 
 	return (
 		<>
-			<IconButton
+			<a
 				onMouseEnter={handlePopoverOpen}
 				onMouseLeave={handlePopoverClose}
+				className={classes.trigger}
 			>
-				<InfoIcon fontSize='small' />
-			</IconButton>
+				<InfoOutlinedIcon color='disabled' />
+			</a>
 
 			<Popover
 				onClose={handlePopoverClose}
 				open={open}
 				anchorEl={anchorEl}
-
 				elevation={2}
 				transitionDuration={0}
 				className={classes.popover}
@@ -56,13 +61,14 @@ const PopoverInfo: React.FunctionComponent<Props> = ({ children }: Props) => {
 					paper: classes.paper,
 				}}
 				anchorOrigin={{
-					vertical: 'top',
+					vertical: -4,
 					horizontal: 'center',
 				}}
 				transformOrigin={{
 					vertical: 'bottom',
 					horizontal: 'center',
 				}}
+				marginThreshold={2}
 			>
 				<Typography variant='body2' component='div'>
 					{children}
