@@ -1,7 +1,7 @@
 import { WsProvider } from '@polkadot/api';
 import { ProviderInterface } from '@polkadot/rpc-provider/types';
 
-import { LazyProvider } from './utils/types'; 
+import { LazyProvider } from './types'; 
 
 // @TODO bundle multiple clients in substrate-connect
 import { SmoldotProvider }  from '@substrate/smoldot-provider';
