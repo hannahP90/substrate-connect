@@ -3,10 +3,10 @@ import React from 'react';
 import { Grid, Paper, Divider, IconButton, Box, makeStyles, Theme } from '@material-ui/core';
 import VisibilityIcon from '@material-ui/icons/Visibility';
 
-import { NavTabs, AccountCard, BalanceValue, Bg } from '../components';
+import { NavTabs, AccountCard, BalanceValue, Bg } from './components';
 
-import { useUserInfo } from '../hooks';
-import { users } from '../constants';
+import { useUserInfo } from './hooks';
+import { users } from './utils/constants';
 
 const useStyles = makeStyles((theme: Theme) => ({
 	paperAccount: {
@@ -17,7 +17,6 @@ const useStyles = makeStyles((theme: Theme) => ({
 
 // @TODO read balance
 // @TODO account name
-
 function Home ():  React.ReactElement {
 	const classes = useStyles();
 	const userInfo = useUserInfo(users.polkadot);
@@ -68,6 +67,6 @@ function Home ():  React.ReactElement {
 			<NavTabs />
 		</>
 	);
-};
+}
 
 export default Home;
