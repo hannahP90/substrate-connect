@@ -52,7 +52,7 @@
     "trailingComma": "all"
   },
   "devDependencies": {
-    "typescript": "5.6.2",
+    "typescript": "5.6.3",
     "vitest": "^2.1.9"
   }
 }

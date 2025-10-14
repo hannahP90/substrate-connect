@@ -20,7 +20,7 @@
     "smoldot": "^2.0.34"
   },
   "devDependencies": {
-    "typescript": "5.6.2",
+    "typescript": "5.6.3",
     "@playwright/test": "^1.48.2",
     "@types/chrome": "^0.0.270",
     "@types/node": "^20.14.10",

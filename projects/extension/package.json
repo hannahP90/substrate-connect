@@ -36,7 +36,7 @@
   },
   "keywords": [],
   "devDependencies": {
-    "typescript": "5.6.2",
+    "typescript": "5.6.3",
     "@playwright/test": "^1.55.0",
     "@vitejs/plugin-react-swc": "^3.7.2",
     "autoprefixer": "^10.4.19",
